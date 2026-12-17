@@ -1,0 +1,1 @@
+{"ui":{"identifier":"ui","description":"ULF's own interface (the `ui` webview). Website tabs (`tab-*`) are deliberately not listed, so pages you browse cannot reach any Tauri API or app command.","local":true,"webviews":["ui"],"permissions":["core:default"]}}

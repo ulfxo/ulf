@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "ui",
+  "description": "ULF's own interface (the `ui` webview). Website tabs (`tab-*`) are deliberately not listed, so pages you browse cannot reach any Tauri API or app command.",
+  "webviews": ["ui"],
+  "permissions": ["core:default"]
+}

@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ULF</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+<div id="app">
+  <header class="chrome">
+    <div class="tabstrip">
+      <div class="brand" title="ULF — study &amp; focus browser">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">ULF</span>
+      </div>
+      <div id="tabs" class="tabs" role="tablist" aria-label="Open tabs"></div>
+      <button id="btn-new-tab" class="icon-btn new-tab" type="button" title="New tab (Ctrl+T)" aria-label="New tab">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+
+    <div class="navbar">
+      <div class="nav-buttons">
+        <button id="btn-back" class="icon-btn" type="button" title="Back (Alt+←)" aria-label="Back">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button id="btn-forward" class="icon-btn" type="button" title="Forward (Alt+→)" aria-label="Forward">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+        <button id="btn-reload" class="icon-btn" type="button" title="Reload (Ctrl+R)" aria-label="Reload">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+        </button>
+        <button id="btn-home" class="icon-btn" type="button" title="Start page" aria-label="Start page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg>
+        </button>
+      </div>
+
+      <form id="address-form" class="address" autocomplete="off">
+        <span id="address-badge" class="address-badge" data-state="home" aria-hidden="true">
+          <svg class="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          <svg class="i-block" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M6.5 17.5l11-11"/></svg>
+          <svg class="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.6 2.5 13.4 0 16M12 4c-2.5 2.6-2.5 13.4 0 16"/></svg>
+        </span>
+        <input id="address" type="text" spellcheck="false" autocapitalize="off"
+               placeholder="Search or type an allowed address" aria-label="Address and search bar">
+      </form>
+
+      <button id="btn-study" class="study-pill" type="button" data-on="true" data-locked="false" aria-label="Toggle study mode">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Study mode</span>
+        <b id="study-state">ON</b>
+        <svg class="pill-lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      </button>
+
+      <div id="timer" class="timer" data-state="idle">
+        <button id="timer-main" class="timer-main" type="button" title="Focus session">
+          <svg class="timer-ring" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2.5"/></svg>
+          <span id="timer-text">Focus</span>
+          <span id="timer-tag" class="timer-tag"></span>
+        </button>
+        <button id="timer-toggle" class="icon-btn timer-toggle" type="button" aria-label="Pause session" hidden>
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+        </button>
+      </div>
+
+      <button id="btn-notes" class="tool-btn" type="button" aria-pressed="true" title="Show or hide the notes panel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M14 4v16"/></svg>
+        <span>Notes</span>
+      </button>
+      <button id="btn-dashboard" class="tool-btn" type="button" aria-pressed="false" title="Focus, allow-list, stats and export">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+        <span>Dashboard</span>
+      </button>
+    </div>
+    <div class="progress" aria-hidden="true"><div id="progress-bar"></div></div>
+  </header>
+
+  <main class="workspace">
+    <section class="content">
+      <div id="content-slot" class="content-slot">
+        <div class="slot-hint">
+          <span class="brand-mark big" aria-hidden="true"></span>
+          <p>Your page appears here.</p>
+        </div>
+      </div>
+
+      <div id="dashboard" class="dashboard" hidden>
+        <div class="dash-head">
+          <div>
+            <h1>Dashboard</h1>
+            <p class="muted">Focus sessions, your allow-list, analytics and export — all stored locally.</p>
+          </div>
+          <button id="dash-close" class="btn" type="button">Back to browsing <kbd>Esc</kbd></button>
+        </div>
+
+        <div class="dash-grid">
+          <section id="card-focus" class="card span-5">
+            <h2>Focus session</h2>
+            <form id="session-form" class="session-form">
+              <label class="field">
+                <span>What are you studying?</span>
+                <input id="session-tag" type="text" maxlength="32" placeholder="rust, math, physics…" list="tag-suggestions">
+              </label>
+              <datalist id="tag-suggestions"></datalist>
+              <div id="tag-chips" class="chips" aria-label="Quick tags"></div>
+              <div class="field">
+                <span>Length</span>
+                <div class="durations">
+                  <button type="button" class="chip" data-minutes="25">25 min</button>
+                  <button type="button" class="chip" data-minutes="50">50 min</button>
+                  <button type="button" class="chip" data-minutes="90">90 min</button>
+                  <label class="custom-min">
+                    <input id="session-minutes" type="number" min="1" max="600" value="25" aria-label="Minutes">
+                    <span>min</span>
+                  </label>
+                </div>
+              </div>
+              <button class="btn primary wide" type="submit">Start focus session</button>
+              <p class="muted small">Starting a session turns study mode on. Until it ends, changing the allow-list, turning study mode off or ending early needs a typed unlock phrase.</p>
+            </form>
+
+            <div id="session-live" class="session-live" hidden>
+              <div id="live-time" class="big-timer">25:00</div>
+              <div id="live-meta" class="muted"></div>
+              <div class="live-actions">
+                <button id="live-pause" class="btn" type="button">Pause</button>
+                <button id="live-stop" class="btn danger" type="button">End early…</button>
+              </div>
+            </div>
+          </section>
+
+          <section id="card-allow" class="card span-7">
+            <h2>Allow-list <span id="allow-count" class="count"></span> <span id="lock-badge" class="badge lock" hidden>Locked by focus session</span></h2>
+            <form id="allow-form" class="inline-form">
+              <input id="allow-input" type="text" spellcheck="false" placeholder="docs.rs   ·   *.example.edu   ·   github.com/ulfxo" aria-label="Domain or URL to allow">
+              <button class="btn primary" type="submit">Allow</button>
+            </form>
+            <p class="muted small"><code>docs.rs</code> allows that site (and www.) · <code>*.example.edu</code> allows the domain and every subdomain · <code>github.com/ulfxo</code> allows only that section.</p>
+            <ul id="allow-list" class="rule-list"></ul>
+            <div class="row-between">
+              <span class="muted small">Study mode blocks every other address, plus file:, data: and other non-web links.</span>
+              <button id="dash-study-toggle" class="btn" type="button">Turn study mode off</button>
+            </div>
+          </section>
+
+          <section id="card-stats" class="card span-12">
+            <div class="row-between">
+              <h2>Stats</h2>
+              <button id="stats-refresh" class="btn small" type="button">Refresh</button>
+            </div>
+            <div id="kpis" class="kpis"></div>
+            <div class="stats-split">
+              <div>
+                <h3>Last 7 days</h3>
+                <div id="chart-7d" class="bars" role="img" aria-label="Study minutes for the last seven days"></div>
+              </div>
+              <div>
+                <h3>Sessions by tag</h3>
+                <div id="tag-table"></div>
+              </div>
+            </div>
+            <div class="stats-split">
+              <div>
+                <h3>Recent sessions</h3>
+                <div id="sessions-table"></div>
+              </div>
+              <div>
+                <h3>Blocked distraction attempts</h3>
+                <div id="hosts-table"></div>
+                <h3 class="spaced">Latest attempts</h3>
+                <div id="blocked-table"></div>
+              </div>
+            </div>
+          </section>
+
+          <section id="card-export" class="card span-6">
+            <h2>Export</h2>
+            <form id="export-form" class="export-form">
+              <label class="field">
+                <span>Data</span>
+                <select id="export-dataset">
+                  <option value="sessions">Focus sessions</option>
+                  <option value="blocked">Blocked attempts</option>
+                  <option value="domains">Allow-list</option>
+                  <option value="all">Everything (JSON only)</option>
+                </select>
+              </label>
+              <fieldset class="segmented">
+                <legend>Format</legend>
+                <label><input type="radio" name="format" value="json" checked> JSON</label>
+                <label><input type="radio" name="format" value="csv"> CSV</label>
+              </fieldset>
+              <button class="btn primary" type="submit">Export…</button>
+            </form>
+            <p class="muted small">Exports contain every row with UTC timestamps. You choose where the file is saved.</p>
+          </section>
+
+          <section id="card-settings" class="card span-6">
+            <h2>Search</h2>
+            <form id="search-form" class="inline-form">
+              <input id="search-url" type="text" spellcheck="false" aria-label="Search address template">
+              <button class="btn" type="submit">Save</button>
+            </form>
+            <p class="muted small">Text that isn't an address is searched with this template; <code>{q}</code> is replaced by your words. In study mode the search site must be on the allow-list.</p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <div id="splitter" class="splitter" role="separator" aria-orientation="vertical" aria-label="Resize notes panel" tabindex="0"></div>
+
+    <aside id="notes" class="notes" aria-label="Study notes and checklist">
+      <div class="notes-head">
+        <h2>Notes</h2>
+        <span id="notes-saved" class="muted small"></span>
+      </div>
+      <textarea id="notes-text" spellcheck="true" placeholder="Write while you read — notes stay next to your study page and save automatically."></textarea>
+      <div class="check-head">
+        <h2>Checklist <span id="check-count" class="count"></span></h2>
+        <button id="check-clear" class="link-btn" type="button">Clear done</button>
+      </div>
+      <form id="check-form">
+        <input id="check-input" type="text" maxlength="200" placeholder="Add a task, press Enter" aria-label="New checklist task">
+      </form>
+      <ul id="check-list" class="check-list"></ul>
+    </aside>
+  </main>
+
+  <footer class="statusbar">
+    <span id="status-msg" class="status-msg" role="status" aria-live="polite"></span>
+    <span id="status-right" class="status-right"></span>
+  </footer>
+</div>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <h2 id="modal-title"></h2>
+    <div id="modal-body" class="modal-body"></div>
+    <div id="modal-actions" class="modal-actions"></div>
+  </div>
+</div>
+</body>
+</html>
